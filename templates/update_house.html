@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Uy ma'lumotlarini yangilash</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+        }
+        .container {
+            width: 420px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+        }
+        input, textarea, button {
+            width: 100%;
+            padding: 8px;
+            margin-top: 10px;
+        }
+        button {
+            background: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background: darkgreen;
+        }
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Uy ma'lumotlarini yangilash</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <input type="text" name="title" value="{{ house.title }}" placeholder="Uy nomi" required>
+
+        <input type="text" name="address" value="{{ house.address }}" placeholder="Manzil" required>
+
+        <input type="number" name="price" value="{{ house.price }}" placeholder="Narxi" required>
+
+        <input type="number" name="rooms" value="{{ house.rooms }}" placeholder="Xonalar soni" required>
+
+        <input type="number" name="area" value="{{ house.area }}" placeholder="Maydon (m²)" required>
+
+        <input type="number" name="floor" value="{{ house.floor }}" placeholder="Qavat" required>
+
+        <textarea name="desc" rows="4" placeholder="Tavsif">{{ house.desc }}</textarea>
+
+        <button type="submit">Yangilash</button>
+    </form>
+
+    <a href="{% url 'index' %}">⬅ Orqaga</a>
+</div>
+
+</body>
+</html>

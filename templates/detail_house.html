@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ uy.title }}</title>
+</head>
+<body>
+    <h2>{{ uy.title }}</h2>
+    <p><strong>Manzil:</strong> {{ uy.address }}</p>
+    <p><strong>Narxi:</strong> {{ uy.price }}</p>
+    <p><strong>Hajmi:</strong> {{ uy.size }} m²</p>
+    <p><strong>Tavsifi:</strong> {{ uy.description }}</p>
+
+    <a href="{% url 'index' %}">⬅ Orqaga</a>
+</body>
+</html>
